@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>LUCKY — Reworked Italian Streetwear</title>
+  <meta name="description" content="LUCKY is an Italian streetwear brand that takes second-hand clothes and reworks them into unique, creative, and sustainable pieces." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- A. Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Store announcement">
+    <div class="announcement-inner">
+      <button class="announcement-arrow" id="announcementPrev" aria-label="Previous announcement">&#8249;</button>
+      <p class="announcement-text" id="announcementText">FREE SHIPPING ON ORDERS OVER €100</p>
+      <button class="announcement-arrow" id="announcementNext" aria-label="Next announcement">&#8250;</button>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">&times;</button>
+  </div>
+
+  <!-- B. Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+        <a href="#home" class="brand-logo" aria-label="LUCKY Home">
+          <!-- Custom SVG faithful to user's double-L cursive Lucky logo artwork -->
+          <svg class="lucky-logo-svg" viewBox="0 0 292 142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Outer large slanted L -->
+            <path d="M98 14L20 130H268L276 121H36.5L108.5 14H98Z" fill="currentColor" />
+            <!-- Inner smaller slanted L positioned above/nested -->
+            <path d="M161 30L106 108H277L284 100H120.5L170.5 30H161Z" fill="currentColor" />
+            <!-- Cursive "ucky" resting along inner L horizontal bar with y loop crossing cleanly -->
+            <path d="M148 80.5C145.5 88.5 143 93.8 145.4 95.8C147.8 97.8 153.5 92.2 158.6 81.5C156.2 89.2 154.6 95.2 157.4 96.4C159.8 97.4 163.8 93.5 167.2 88.5M179.8 81.2C176.2 79.6 170.8 82.8 168.4 88.8C166.2 94.4 169.4 97.8 174.6 96.2C178.4 95 182 91.6 184.4 87.6M196.2 65.5L183.8 96.5M200.4 80.5C195.8 85 190.4 88.4 186.8 89.5C190.8 90.2 193.6 93.2 196 95.6C198.2 97.8 202.2 95.4 205.8 90.4M211.2 81.2C208.6 88.6 206.4 94.6 209.2 96.2C212.2 97.8 218.2 91.8 222.8 81.4C220.6 88.2 214.2 108.5 206.4 117.4C201.4 123 196.6 121.6 197.2 116.8C197.9 111.2 206.2 104 218.6 97.6C225.4 94.2 232.2 90.8 238.4 87.4"
+              stroke="currentColor" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#shop" data-nav="shop">SHOP</a>
+        <a href="#shop/t-shirts" data-nav="t-shirts">T-SHIRTS</a>
+        <a href="#shop/hoodies" data-nav="hoodies">HOODIES</a>
+        <a href="#shop/jeans" data-nav="jeans">JEANS</a>
+        <a href="#customize" data-nav="customize">CUSTOMIZE</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search products">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <line x1="16" y1="16" x2="21" y2="21"></line>
+          </svg>
+        </button>
+        <a href="#account" class="icon-btn" id="accountLinkBtn" aria-label="User account">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none">
+            <circle cx="12" cy="7.5" r="3.6"></circle>
+            <path d="M4.5 20.5c.8-4.6 3.5-7 7.5-7s6.7 2.4 7.5 7"></path>
+          </svg>
+        </a>
+        <button class="icon-btn cart-btn" id="openCartBtn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none">
+            <path d="M5 8h14l1 12.5H4L5 8Z"></path>
+            <path d="M8.8 8V6a3.2 3.2 0 0 1 6.4 0v2"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile menu" hidden>
+    <div class="mobile-nav-head">
+      <svg class="lucky-logo-svg small" viewBox="0 0 292 142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M98 14L20 130H268L276 121H36.5L108.5 14H98Z" fill="currentColor" />
+        <path d="M161 30L106 108H277L284 100H120.5L170.5 30H161Z" fill="currentColor" />
+        <path d="M148 80.5C145.5 88.5 143 93.8 145.4 95.8C147.8 97.8 153.5 92.2 158.6 81.5C156.2 89.2 154.6 95.2 157.4 96.4C159.8 97.4 163.8 93.5 167.2 88.5M179.8 81.2C176.2 79.6 170.8 82.8 168.4 88.8C166.2 94.4 169.4 97.8 174.6 96.2C178.4 95 182 91.6 184.4 87.6M196.2 65.5L183.8 96.5M200.4 80.5C195.8 85 190.4 88.4 186.8 89.5C190.8 90.2 193.6 93.2 196 95.6C198.2 97.8 202.2 95.4 205.8 90.4M211.2 81.2C208.6 88.6 206.4 94.6 209.2 96.2C212.2 97.8 218.2 91.8 222.8 81.4C220.6 88.2 214.2 108.5 206.4 117.4C201.4 123 196.6 121.6 197.2 116.8C197.9 111.2 206.2 104 218.6 97.6C225.4 94.2 232.2 90.8 238.4 87.4"
+          stroke="currentColor" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+      <button class="drawer-close" id="closeMobileNavBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#home">HOME</a>
+      <a href="#shop">SHOP ALL</a>
+      <a href="#shop/t-shirts">T-SHIRTS</a>
+      <a href="#shop/hoodies">HOODIES</a>
+      <a href="#shop/jeans">JEANS</a>
+      <a href="#shop/longsleeves">LONGSLEEVES</a>
+      <a href="#customize">CUSTOMIZE</a>
+      <a href="#lucky-day">LUCKY DAY</a>
+      <a href="#lucky-box/3">LUCKY BOX</a>
+      <a href="#story">OUR STORY</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <a href="#account">Account</a>
+      <a href="#help/shipping">Shipping</a>
+      <a href="#help/returns">Returns</a>
+      <a href="#help/contact">Contact</a>
+    </div>
+  </aside>
+
+  <!-- Main SPA Root -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- H. Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-clover" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="44" height="44" fill="currentColor">
+            <path d="M50 47C35 28 18 14 33 8C42 4.5 49 12 50 22C51 12 58 4.5 67 8C82 14 65 28 50 47Z" transform="rotate(-45 50 50)"/>
+            <path d="M50 47C35 28 18 14 33 8C42 4.5 49 12 50 22C51 12 58 4.5 67 8C82 14 65 28 50 47Z" transform="rotate(45 50 50)"/>
+            <path d="M50 47C35 28 18 14 33 8C42 4.5 49 12 50 22C51 12 58 4.5 67 8C82 14 65 28 50 47Z" transform="rotate(135 50 50)"/>
+            <path d="M50 47C35 28 18 14 33 8C42 4.5 49 12 50 22C51 12 58 4.5 67 8C82 14 65 28 50 47Z" transform="rotate(225 50 50)"/>
+            <path d="M50 52Q48 76 58 92" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <p class="footer-statement">LUCKY ISN'T JUST A NAME.<br>IT'S A WAY TO WEAR YOUR LUCK.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>SHOP</h3>
+        <ul>
+          <li><a href="#shop/t-shirts">T-Shirts</a></li>
+          <li><a href="#shop/hoodies">Hoodies</a></li>
+          <li><a href="#shop/jeans">Jeans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>CUSTOMIZE</h3>
+        <ul>
+          <li><a href="#customize">Create your piece</a></li>
+          <li><a href="#customize/back">Front &amp; back graphics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>HELP</h3>
+        <ul>
+          <li><a href="#help/shipping">Shipping</a></li>
+          <li><a href="#help/returns">Returns</a></li>
+          <li><a href="#help/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>FOLLOW US</h3>
+        <div class="footer-socials">
+          <a href="#social-instagram" class="social-link" data-social="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="4.5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a href="#social-tiktok" class="social-link" data-social="TikTok" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-newsletter-col">
+        <h3>GET LUCKY — JOIN THE LIST</h3>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Your email" aria-label="Email address for newsletter" required />
+          <button type="submit" aria-label="Subscribe to newsletter">&rarr;</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 LUCKY — Handmade in Italy. Second-hand, reimagined.</p>
+      <div class="footer-bottom-meta">
+        <span>+39 111 111 1111</span>
+        <span>&middot;</span>
+        <a href="mailto:mail@gmail.com">mail@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Overlay Modal -->
+  <div class="modal-backdrop" id="searchBackdrop" hidden></div>
+  <section class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search LUCKY catalog" hidden>
+    <div class="search-overlay-inner">
+      <div class="search-bar-row">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <line x1="16" y1="16" x2="21" y2="21"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search hoodies, tees, jeans, lucky box..." autocomplete="off" />
+        <button class="drawer-close" id="closeSearchBtn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-quick-tags">
+        <span>Popular:</span>
+        <button type="button" data-quick-search="hoodie">Hoodies</button>
+        <button type="button" data-quick-search="tee">T-Shirts</button>
+        <button type="button" data-quick-search="jeans">Jeans</button>
+        <button type="button" data-quick-search="olive">Olive</button>
+        <button type="button" data-quick-search="box">Lucky Box</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </section>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag" hidden>
+    <div class="cart-drawer-head">
+      <div>
+        <h2>SHOPPING BAG</h2>
+        <span class="cart-count-label" id="cartCountLabel">0 items</span>
+      </div>
+      <button class="drawer-close" id="closeCartBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+    <div class="shipping-progress-wrap">
+      <p id="shippingProgressText">Add <strong>€100.00</strong> more for free shipping</p>
+      <div class="shipping-progress-track">
+        <div class="shipping-progress-bar" id="shippingProgressBar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-drawer-foot" id="cartDrawerFoot"></div>
+  </aside>
+
+  <!-- Global Modal (Size Guide / Checkout / Quick Info) -->
+  <div class="modal-backdrop" id="globalModalBackdrop" hidden></div>
+  <section class="global-modal" id="globalModal" role="dialog" aria-modal="true" hidden>
+    <div class="global-modal-head">
+      <h2 id="globalModalTitle"></h2>
+      <button class="drawer-close" id="closeGlobalModalBtn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="global-modal-body" id="globalModalBody"></div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
